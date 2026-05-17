@@ -1,0 +1,160 @@
+{
+    "target": "http://192.168.1.10",
+    "timestamp": "2026-05-03T01:53:45.061931",
+    "risk_summary": {
+        "total_score": 36,
+        "overall_risk": "Critical",
+        "severity_counts": {
+            "info": 6,
+            "low": 2,
+            "medium": 8,
+            "high": 2
+        }
+    },
+    "findings": [
+        {
+            "type": "ssl",
+            "name": "ssl_certificate",
+            "status": "skipped",
+            "severity": "info",
+            "message": "SSL certificate check skipped \u2014 target does not use HTTPS.",
+            "recommendation": "Switch to HTTPS to enable certificate validation."
+        },
+        {
+            "type": "tls",
+            "name": "https",
+            "status": "not_used",
+            "severity": "medium",
+            "message": "Target does not use HTTPS as the initial scheme.",
+            "recommendation": "Use HTTPS as the default scheme for all web access."
+        },
+        {
+            "type": "tls",
+            "name": "redirect",
+            "status": "missing",
+            "severity": "medium",
+            "message": "HTTP to HTTPS redirection was not observed.",
+            "recommendation": "Configure the server to redirect HTTP traffic to HTTPS."
+        },
+        {
+            "type": "tls",
+            "name": "redirect_chain",
+            "status": "none",
+            "severity": "info",
+            "message": "Redirect chain length observed: 0.",
+            "recommendation": "Minimise unnecessary redirects where possible."
+        },
+        {
+            "type": "header",
+            "name": "Content-Security-Policy",
+            "status": "missing",
+            "severity": "medium",
+            "message": "Content-Security-Policy header is missing.",
+            "recommendation": "Add a Content-Security-Policy header to restrict trusted content sources."
+        },
+        {
+            "type": "header",
+            "name": "X-Frame-Options",
+            "status": "missing",
+            "severity": "medium",
+            "message": "X-Frame-Options header is missing.",
+            "recommendation": "Add X-Frame-Options to help prevent clickjacking attacks."
+        },
+        {
+            "type": "header",
+            "name": "X-Content-Type-Options",
+            "status": "missing",
+            "severity": "medium",
+            "message": "X-Content-Type-Options header is missing.",
+            "recommendation": "Add X-Content-Type-Options: nosniff to reduce MIME-type confusion risks."
+        },
+        {
+            "type": "header",
+            "name": "Strict-Transport-Security",
+            "status": "missing",
+            "severity": "medium",
+            "message": "Strict-Transport-Security header is missing.",
+            "recommendation": "Enable HSTS so browsers enforce HTTPS connections."
+        },
+        {
+            "type": "header",
+            "name": "Referrer-Policy",
+            "status": "missing",
+            "severity": "medium",
+            "message": "Referrer-Policy header is missing.",
+            "recommendation": "Set a Referrer-Policy header to control referrer information leakage."
+        },
+        {
+            "type": "header",
+            "name": "Permissions-Policy",
+            "status": "missing",
+            "severity": "medium",
+            "message": "Permissions-Policy header is missing.",
+            "recommendation": "Add a Permissions-Policy header to restrict access to browser features."
+        },
+        {
+            "type": "information_disclosure",
+            "name": "Server",
+            "status": "exposed",
+            "severity": "low",
+            "message": "Server header exposes technology details: Apache/2.4.3 (Unix) PHP/5.4.7",
+            "recommendation": "Consider reducing unnecessary server banner disclosure where possible."
+        },
+        {
+            "type": "cookie",
+            "name": "cookies",
+            "status": "none",
+            "severity": "info",
+            "message": "No cookies were set by the server.",
+            "recommendation": "No action required unless the application is expected to use session cookies."
+        },
+        {
+            "type": "form",
+            "name": "form_1",
+            "status": "checked",
+            "severity": "info",
+            "message": "Form 1 analysed with method POST.",
+            "recommendation": "Review form handling and input protections as part of broader application security."
+        },
+        {
+            "type": "csrf",
+            "name": "form_1_csrf",
+            "status": "token_missing",
+            "severity": "high",
+            "message": "Form 1 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.",
+            "recommendation": "Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request."
+        },
+        {
+            "type": "form",
+            "name": "form_2",
+            "status": "checked",
+            "severity": "info",
+            "message": "Form 2 analysed with method POST.",
+            "recommendation": "Review form handling and input protections as part of broader application security."
+        },
+        {
+            "type": "csrf",
+            "name": "form_2_csrf",
+            "status": "token_missing",
+            "severity": "high",
+            "message": "Form 2 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.",
+            "recommendation": "Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request."
+        },
+        {
+            "type": "common_file",
+            "name": "robots.txt",
+            "status": "present",
+            "severity": "info",
+            "message": "robots.txt is present.",
+            "recommendation": "Review the contents of robots.txt for unnecessary information disclosure."
+        },
+        {
+            "type": "common_file",
+            "name": "security.txt",
+            "status": "missing",
+            "severity": "low",
+            "message": "security.txt was not found.",
+            "recommendation": "Consider adding security.txt if it is relevant to site operations or security communication."
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+Target: http://192.168.1.10
+Timestamp: 2026-05-03T01:50:30.012577
+
+Risk Summary:
+- Total Score: 48
+- Overall Risk: Critical
+- Severity Counts: INFO=6, LOW=3, MEDIUM=10, HIGH=3
+
+Findings:
+- [INFO] SSL certificate check skipped — target does not use HTTPS.
+  Recommendation: Switch to HTTPS to enable certificate validation.
+- [MEDIUM] Target does not use HTTPS as the initial scheme.
+  Recommendation: Use HTTPS as the default scheme for all web access.
+- [MEDIUM] HTTP to HTTPS redirection was not observed.
+  Recommendation: Configure the server to redirect HTTP traffic to HTTPS.
+- [INFO] Redirect chain length observed: 0.
+  Recommendation: Minimise unnecessary redirects where possible.
+- [MEDIUM] Content-Security-Policy header is missing.
+  Recommendation: Add a Content-Security-Policy header to restrict trusted content sources.
+- [MEDIUM] X-Frame-Options header is missing.
+  Recommendation: Add X-Frame-Options to help prevent clickjacking attacks.
+- [MEDIUM] X-Content-Type-Options header is missing.
+  Recommendation: Add X-Content-Type-Options: nosniff to reduce MIME-type confusion risks.
+- [MEDIUM] Strict-Transport-Security header is missing.
+  Recommendation: Enable HSTS so browsers enforce HTTPS connections.
+- [MEDIUM] Referrer-Policy header is missing.
+  Recommendation: Set a Referrer-Policy header to control referrer information leakage.
+- [MEDIUM] Permissions-Policy header is missing.
+  Recommendation: Add a Permissions-Policy header to restrict access to browser features.
+- [LOW] Server header exposes technology details: Apache/2.4.3 (Unix) PHP/5.4.7
+  Recommendation: Consider reducing unnecessary server banner disclosure where possible.
+- [MEDIUM] Cookie 'PHPSESSID' is missing Secure flag.
+  Recommendation: Set the Secure attribute so the cookie is only sent over HTTPS.
+- [MEDIUM] Cookie 'PHPSESSID' is missing HttpOnly flag.
+  Recommendation: Set the HttpOnly attribute to reduce client-side script access to the cookie.
+- [LOW] Cookie 'PHPSESSID' is missing SameSite attribute.
+  Recommendation: Set SameSite to reduce cross-site request risks.
+- [INFO] Form 1 analysed with method POST.
+  Recommendation: Review form handling and input protections as part of broader application security.
+- [HIGH] Form 1 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.
+  Recommendation: Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.
+- [INFO] Form 2 analysed with method POST.
+  Recommendation: Review form handling and input protections as part of broader application security.
+- [HIGH] Form 2 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.
+  Recommendation: Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.
+- [INFO] Form 3 analysed with method POST.
+  Recommendation: Review form handling and input protections as part of broader application security.
+- [HIGH] Form 3 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.
+  Recommendation: Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.
+- [INFO] robots.txt is present.
+  Recommendation: Review the contents of robots.txt for unnecessary information disclosure.
+- [LOW] security.txt was not found.
+  Recommendation: Consider adding security.txt if it is relevant to site operations or security communication.

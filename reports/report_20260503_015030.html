@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VulnScope report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f7f7f7;
+            color: #222;
+        }
+        h1, h2 {
+            margin-bottom: 10px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #222;
+            color: white;
+        }
+        .sev-info td {
+            background: #eef7ff;
+        }
+        .sev-low td {
+            background: #f8f3ff;
+        }
+        .sev-medium td {
+            background: #fff8e6;
+        }
+        .sev-high td {
+            background: #ffecec;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>VulnScope report</h1>
+        <p><strong>Target:</strong> http://192.168.1.10</p>
+        <p><strong>Timestamp:</strong> 2026-05-03T01:50:30.012734</p>
+    </div>
+
+    <div class="card">
+        <h2>Risk Summary</h2>
+        <p><strong>Total Score:</strong> 48</p>
+        <p><strong>Overall Risk:</strong> Critical</p>
+        <p>
+            <strong>Severity Counts:</strong>
+            INFO=6,
+            LOW=3,
+            MEDIUM=10,
+            HIGH=3
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Detailed Findings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Name</th>
+                    <th>Severity</th>
+                    <th>Message</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr class="sev-info">
+            <td>ssl</td>
+            <td>ssl_certificate</td>
+            <td>INFO</td>
+            <td>SSL certificate check skipped — target does not use HTTPS.</td>
+            <td>Switch to HTTPS to enable certificate validation.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>tls</td>
+            <td>https</td>
+            <td>MEDIUM</td>
+            <td>Target does not use HTTPS as the initial scheme.</td>
+            <td>Use HTTPS as the default scheme for all web access.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>tls</td>
+            <td>redirect</td>
+            <td>MEDIUM</td>
+            <td>HTTP to HTTPS redirection was not observed.</td>
+            <td>Configure the server to redirect HTTP traffic to HTTPS.</td>
+        </tr>
+        
+        <tr class="sev-info">
+            <td>tls</td>
+            <td>redirect_chain</td>
+            <td>INFO</td>
+            <td>Redirect chain length observed: 0.</td>
+            <td>Minimise unnecessary redirects where possible.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>Content-Security-Policy</td>
+            <td>MEDIUM</td>
+            <td>Content-Security-Policy header is missing.</td>
+            <td>Add a Content-Security-Policy header to restrict trusted content sources.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>X-Frame-Options</td>
+            <td>MEDIUM</td>
+            <td>X-Frame-Options header is missing.</td>
+            <td>Add X-Frame-Options to help prevent clickjacking attacks.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>X-Content-Type-Options</td>
+            <td>MEDIUM</td>
+            <td>X-Content-Type-Options header is missing.</td>
+            <td>Add X-Content-Type-Options: nosniff to reduce MIME-type confusion risks.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>Strict-Transport-Security</td>
+            <td>MEDIUM</td>
+            <td>Strict-Transport-Security header is missing.</td>
+            <td>Enable HSTS so browsers enforce HTTPS connections.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>Referrer-Policy</td>
+            <td>MEDIUM</td>
+            <td>Referrer-Policy header is missing.</td>
+            <td>Set a Referrer-Policy header to control referrer information leakage.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>header</td>
+            <td>Permissions-Policy</td>
+            <td>MEDIUM</td>
+            <td>Permissions-Policy header is missing.</td>
+            <td>Add a Permissions-Policy header to restrict access to browser features.</td>
+        </tr>
+        
+        <tr class="sev-low">
+            <td>information_disclosure</td>
+            <td>Server</td>
+            <td>LOW</td>
+            <td>Server header exposes technology details: Apache/2.4.3 (Unix) PHP/5.4.7</td>
+            <td>Consider reducing unnecessary server banner disclosure where possible.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>cookie</td>
+            <td>PHPSESSID</td>
+            <td>MEDIUM</td>
+            <td>Cookie &#39;PHPSESSID&#39; is missing Secure flag.</td>
+            <td>Set the Secure attribute so the cookie is only sent over HTTPS.</td>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>cookie</td>
+            <td>PHPSESSID</td>
+            <td>MEDIUM</td>
+            <td>Cookie &#39;PHPSESSID&#39; is missing HttpOnly flag.</td>
+            <td>Set the HttpOnly attribute to reduce client-side script access to the cookie.</td>
+        </tr>
+        
+        <tr class="sev-low">
+            <td>cookie</td>
+            <td>PHPSESSID</td>
+            <td>LOW</td>
+            <td>Cookie &#39;PHPSESSID&#39; is missing SameSite attribute.</td>
+            <td>Set SameSite to reduce cross-site request risks.</td>
+        </tr>
+        
+        <tr class="sev-info">
+            <td>form</td>
+            <td>form_1</td>
+            <td>INFO</td>
+            <td>Form 1 analysed with method POST.</td>
+            <td>Review form handling and input protections as part of broader application security.</td>
+        </tr>
+        
+        <tr class="sev-high">
+            <td>csrf</td>
+            <td>form_1_csrf</td>
+            <td>HIGH</td>
+            <td>Form 1 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.</td>
+            <td>Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.</td>
+        </tr>
+        
+        <tr class="sev-info">
+            <td>form</td>
+            <td>form_2</td>
+            <td>INFO</td>
+            <td>Form 2 analysed with method POST.</td>
+            <td>Review form handling and input protections as part of broader application security.</td>
+        </tr>
+        
+        <tr class="sev-high">
+            <td>csrf</td>
+            <td>form_2_csrf</td>
+            <td>HIGH</td>
+            <td>Form 2 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.</td>
+            <td>Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.</td>
+        </tr>
+        
+        <tr class="sev-info">
+            <td>form</td>
+            <td>form_3</td>
+            <td>INFO</td>
+            <td>Form 3 analysed with method POST.</td>
+            <td>Review form handling and input protections as part of broader application security.</td>
+        </tr>
+        
+        <tr class="sev-high">
+            <td>csrf</td>
+            <td>form_3_csrf</td>
+            <td>HIGH</td>
+            <td>Form 3 (POST): No CSRF token field found. The form may be vulnerable to Cross-Site Request Forgery.</td>
+            <td>Add a server-generated, unpredictable CSRF token as a hidden field and validate it on the server for every state-changing POST request.</td>
+        </tr>
+        
+        <tr class="sev-info">
+            <td>common_file</td>
+            <td>robots.txt</td>
+            <td>INFO</td>
+            <td>robots.txt is present.</td>
+            <td>Review the contents of robots.txt for unnecessary information disclosure.</td>
+        </tr>
+        
+        <tr class="sev-low">
+            <td>common_file</td>
+            <td>security.txt</td>
+            <td>LOW</td>
+            <td>security.txt was not found.</td>
+            <td>Consider adding security.txt if it is relevant to site operations or security communication.</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
